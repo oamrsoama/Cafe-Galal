@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Galal Coffee — قهوة جلال</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black:   #0D0B09;
+    --espresso:#1C1008;
+    --gold:    #C8922A;
+    --cream:   #F5ECD7;
+    --latte:   #D4A96A;
+    --smoke:   #6B5E4E;
+    --white:   #FFFDF9;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Cairo', sans-serif;
+    background: var(--black);
+    color: var(--cream);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 40px;
+    background: linear-gradient(to bottom, rgba(13,11,9,.95), transparent);
+  }
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem; font-weight: 900;
+    color: var(--gold); letter-spacing: 2px;
+  }
+  nav ul { list-style: none; display: flex; gap: 32px; }
+  nav ul li a {
+    color: var(--cream); text-decoration: none;
+    font-size: .85rem; font-weight: 600; letter-spacing: 1px;
+    opacity: .8; transition: opacity .2s, color .2s;
+  }
+  nav ul li a:hover { opacity: 1; color: var(--gold); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    background:
+      radial-gradient(ellipse 60% 70% at 50% 30%, rgba(200,146,42,.15) 0%, transparent 70%),
+      linear-gradient(160deg, #1C1008 0%, #0D0B09 60%, #110D06 100%);
+    text-align: center;
+    padding: 120px 20px 80px;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image:
+      radial-gradient(circle at 20% 80%, rgba(200,146,42,.08) 0%, transparent 40%),
+      radial-gradient(circle at 80% 20%, rgba(200,146,42,.06) 0%, transparent 40%);
+  }
+  .hero-inner { position: relative; max-width: 700px; }
+  .hero-tag {
+    display: inline-block;
+    font-size: .75rem; font-weight: 700; letter-spacing: 4px;
+    color: var(--gold); text-transform: uppercase;
+    border: 1px solid rgba(200,146,42,.4);
+    padding: 6px 18px; border-radius: 2px; margin-bottom: 28px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 10vw, 6rem);
+    font-weight: 900; line-height: 1.05;
+    color: var(--white);
+    text-shadow: 0 4px 40px rgba(200,146,42,.2);
+    margin-bottom: 10px;
+  }
+  .hero h1 span { color: var(--gold); }
+  .hero-sub {
+    font-size: 1rem; color: var(--latte); font-weight: 300;
+    letter-spacing: 1px; margin-bottom: 40px;
+    font-family: 'Playfair Display', serif; font-style: italic;
+  }
+  .hero-desc {
+    font-size: .95rem; color: rgba(245,236,215,.7);
+    line-height: 1.9; max-width: 480px; margin: 0 auto 48px;
+  }
+  .btn-group { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--gold); color: var(--black);
+    padding: 14px 36px; border-radius: 3px;
+    font-family: 'Cairo', sans-serif; font-weight: 700;
+    font-size: .9rem; letter-spacing: 1px;
+    text-decoration: none; transition: transform .2s, box-shadow .2s;
+    box-shadow: 0 8px 24px rgba(200,146,42,.4);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(200,146,42,.5); }
+  .btn-outline {
+    border: 1px solid rgba(245,236,215,.3); color: var(--cream);
+    padding: 14px 36px; border-radius: 3px;
+    font-family: 'Cairo', sans-serif; font-weight: 600;
+    font-size: .9rem; letter-spacing: 1px;
+    text-decoration: none; transition: border-color .2s, color .2s;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+  .hero-stats {
+    margin-top: 64px;
+    display: flex; justify-content: center; gap: 48px;
+    flex-wrap: wrap;
+  }
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem; font-weight: 900; color: var(--gold);
+    display: block;
+  }
+  .stat-label { font-size: .75rem; color: var(--smoke); letter-spacing: 2px; text-transform: uppercase; }
+
+  /* ── DIVIDER ── */
+  .divider {
+    width: 100%; height: 1px;
+    background: linear-gradient(to right, transparent, rgba(200,146,42,.3), transparent);
+    margin: 0;
+  }
+
+  /* ── SECTION COMMONS ── */
+  section { padding: 80px 40px; max-width: 1100px; margin: 0 auto; }
+  .section-eye {
+    font-size: .72rem; font-weight: 700; letter-spacing: 4px;
+    color: var(--gold); text-transform: uppercase; margin-bottom: 14px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 900; color: var(--white);
+    line-height: 1.15; margin-bottom: 20px;
+  }
+  .section-body {
+    font-size: .95rem; color: rgba(245,236,215,.7);
+    line-height: 2; max-width: 560px;
+  }
+
+  /* ── ABOUT ── */
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 64px; align-items: center;
+  }
+  .about-visual {
+    position: relative;
+    background: linear-gradient(135deg, #1C1008 0%, #2A1A0A 100%);
+    border: 1px solid rgba(200,146,42,.2);
+    border-radius: 4px; overflow: hidden;
+    height: 380px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .about-visual .coffee-art {
+    font-size: 8rem; opacity: .15;
+    position: absolute;
+  }
+  .about-visual .coffee-label {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; color: var(--gold);
+    letter-spacing: 3px; text-align: center;
+    position: relative; z-index: 1;
+  }
+  .about-visual .rating-badge {
+    position: absolute; bottom: 24px; left: 24px;
+    background: var(--gold); color: var(--black);
+    padding: 10px 18px; border-radius: 3px;
+    font-weight: 700; font-size: .9rem;
+  }
+
+  /* ── MENU ── */
+  .menu-section { background: var(--espresso); border-radius: 6px; padding: 60px 48px; }
+  .menu-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 24px; margin-top: 48px;
+  }
+  .menu-card {
+    background: rgba(255,255,255,.04);
+    border: 1px solid rgba(200,146,42,.12);
+    border-radius: 4px; padding: 28px 24px;
+    transition: border-color .25s, transform .25s;
+  }
+  .menu-card:hover { border-color: rgba(200,146,42,.4); transform: translateY(-4px); }
+  .menu-icon { font-size: 2rem; margin-bottom: 16px; }
+  .menu-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem; color: var(--white); margin-bottom: 8px;
+  }
+  .menu-desc { font-size: .83rem; color: var(--smoke); line-height: 1.8; margin-bottom: 16px; }
+  .menu-price { color: var(--gold); font-weight: 700; font-size: .9rem; }
+
+  /* ── REVIEWS ── */
+  .reviews-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 24px; margin-top: 48px;
+  }
+  .review-card {
+    background: rgba(255,255,255,.03);
+    border: 1px solid rgba(200,146,42,.1);
+    border-radius: 4px; padding: 28px 24px;
+  }
+  .stars { color: var(--gold); font-size: 1rem; margin-bottom: 14px; }
+  .review-text { font-size: .88rem; color: rgba(245,236,215,.75); line-height: 1.9; margin-bottom: 18px; }
+  .review-author { font-size: .78rem; color: var(--smoke); letter-spacing: 1px; }
+
+  /* ── LOCATION ── */
+  .location-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 56px; align-items: start;
+  }
+  .info-item { display: flex; gap: 18px; margin-bottom: 32px; align-items: flex-start; }
+  .info-icon {
+    width: 42px; height: 42px; flex-shrink: 0;
+    background: rgba(200,146,42,.1);
+    border: 1px solid rgba(200,146,42,.25);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+  }
+  .info-label { font-size: .72rem; color: var(--gold); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 4px; }
+  .info-val { font-size: .95rem; color: var(--cream); line-height: 1.7; }
+
+  .map-placeholder {
+    background: linear-gradient(135deg, #1C1008, #2A1A0A);
+    border: 1px solid rgba(200,146,42,.2);
+    border-radius: 4px; height: 300px;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 14px;
+  }
+  .map-placeholder .map-pin { font-size: 3rem; }
+  .map-placeholder p { color: var(--latte); font-size: .9rem; }
+  .map-placeholder a {
+    color: var(--gold); font-size: .85rem; font-weight: 700;
+    text-decoration: none; border-bottom: 1px solid rgba(200,146,42,.4);
+    padding-bottom: 2px; transition: border-color .2s;
+  }
+  .map-placeholder a:hover { border-color: var(--gold); }
+
+  /* ── CTA BAND ── */
+  .cta-band {
+    background: linear-gradient(135deg, var(--gold) 0%, #A8761E 100%);
+    padding: 72px 40px; text-align: center;
+  }
+  .cta-band h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    font-weight: 900; color: var(--black); margin-bottom: 16px;
+  }
+  .cta-band p { color: rgba(13,11,9,.65); margin-bottom: 36px; font-size: .95rem; }
+  .btn-dark {
+    background: var(--black); color: var(--gold);
+    padding: 14px 40px; border-radius: 3px;
+    font-family: 'Cairo', sans-serif; font-weight: 700;
+    font-size: .95rem; text-decoration: none; letter-spacing: 1px;
+    transition: transform .2s;
+    display: inline-block;
+  }
+  .btn-dark:hover { transform: translateY(-2px); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--espresso);
+    padding: 40px;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 20px;
+    border-top: 1px solid rgba(200,146,42,.1);
+  }
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; font-weight: 900; color: var(--gold);
+  }
+  footer p { font-size: .8rem; color: var(--smoke); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav ul { display: none; }
+    nav { padding: 18px 24px; }
+    section { padding: 60px 24px; }
+    .about-grid, .location-grid { grid-template-columns: 1fr; gap: 40px; }
+    .menu-grid { grid-template-columns: 1fr; }
+    .reviews-grid { grid-template-columns: 1fr; }
+    .cta-band { padding: 56px 24px; }
+    footer { flex-direction: column; text-align: center; }
+  }
+
+  @media (max-width: 480px) {
+    .menu-grid { grid-template-columns: 1fr; }
+    .hero-stats { gap: 28px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">GALAL COFFEE</div>
+  <ul>
+    <li><a href="#about">من نحن</a></li>
+    <li><a href="#menu">القائمة</a></li>
+    <li><a href="#reviews">آراء العملاء</a></li>
+    <li><a href="#location">موقعنا</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-tag">☕ Shibin El-Kom · Space Mall</div>
+    <h1>قهوة<br><span>جلال</span></h1>
+    <p class="hero-sub">Where every cup tells a story</p>
+    <p class="hero-desc">
+      أفضل كافيه في سبيس مول — تجربة قهوة استثنائية في أجواء راقية،
+      بخدمة مميزة وأسعار في متناول الجميع.
+    </p>
+    <div class="btn-group">
+      <a href="#menu" class="btn-primary">استكشف القائمة</a>
+      <a href="#location" class="btn-outline">احجز طاولتك</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-num">4.6</span>
+        <span class="stat-label">تقييم جوجل</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">117+</span>
+        <span class="stat-label">تقييم حقيقي</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">100–200</span>
+        <span class="stat-label">جنيه للفرد</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div>
+      <p class="section-eye">قصتنا</p>
+      <h2 class="section-title">أكثر من مجرد<br>فنجان قهوة</h2>
+      <p class="section-body">
+        في قهوة جلال، نؤمن أن كل زيارة لها أن تكون لحظة مميزة.
+        من أول رشفة إسبريسو حتى آخر قطعة بانكيك،
+        فريقنا المدرّب يضمن لك تجربة لا تُنسى في أجواء نفسية مريحة.
+      </p>
+      <br>
+      <p class="section-body">
+        موقعنا داخل سبيس مول بشبين الكوم يجعلنا الوجهة المثالية
+        للأصدقاء والعائلات والاجتماعات غير الرسمية — مكان تحب أن تعود إليه.
+      </p>
+    </div>
+    <div class="about-visual">
+      <div class="coffee-art">☕</div>
+      <div class="coffee-label">GALAL COFFEE<br><small style="font-size:.7rem;opacity:.6;letter-spacing:2px;">SINCE 2023</small></div>
+      <div class="rating-badge">⭐ 4.6 على جوجل</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- MENU -->
+<section id="menu" style="padding:0;max-width:100%;">
+  <div style="max-width:1100px;margin:0 auto;padding:80px 40px;">
+    <div class="menu-section">
+      <p class="section-eye">قائمتنا</p>
+      <h2 class="section-title">مذاق يستحق<br>التجربة</h2>
+      <div class="menu-grid">
+        <div class="menu-card">
+          <div class="menu-icon">☕</div>
+          <div class="menu-name">إسبريسو</div>
+          <div class="menu-desc">قهوة إيطالية أصيلة، تُعدّ بعناية من أجود حبوب البن.</div>
+          <div class="menu-price">من 50 جنيه</div>
+        </div>
+        <div class="menu-card">
+          <div class="menu-icon">🥛</div>
+          <div class="menu-name">كابتشينو & لاتيه</div>
+          <div class="menu-desc">توازن مثالي بين القهوة والحليب المُرغوة في كوب واحد دافئ.</div>
+          <div class="menu-price">من 65 جنيه</div>
+        </div>
+        <div class="menu-card">
+          <div class="menu-icon">🥞</div>
+          <div class="menu-name">بانكيك</div>
+          <div class="menu-desc">بانكيك طازج بالعسل أو الشوكولاتة — الخيار المفضل لزبائننا.</div>
+          <div class="menu-price">من 89 جنيه</div>
+        </div>
+        <div class="menu-card">
+          <div class="menu-icon">🧋</div>
+          <div class="menu-name">مشروبات باردة</div>
+          <div class="menu-desc">آيس كوفي وفرابتشينو ومشروبات خاصة من ابتكار مطبخنا.</div>
+          <div class="menu-price">من 75 جنيه</div>
+        </div>
+        <div class="menu-card">
+          <div class="menu-icon">🍰</div>
+          <div class="menu-name">حلويات & كيك</div>
+          <div class="menu-desc">تشكيلة يومية من الكيك والمعجنات المحضّرة بأيدٍ ماهرة.</div>
+          <div class="menu-price">من 55 جنيه</div>
+        </div>
+        <div class="menu-card">
+          <div class="menu-icon">🫖</div>
+          <div class="menu-name">قهوة فرنساوي</div>
+          <div class="menu-desc">الفرنش كوفي اللي بيُنادي عليه زبائننا — طعم فرنسي أصيل.</div>
+          <div class="menu-price">من 60 جنيه</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <p class="section-eye">آراء العملاء</p>
+  <h2 class="section-title">بيقولوا عنّا إيه؟</h2>
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"أفضل كافيه في سبيس مول — الجو رائع والخدمة مميزة جداً، والقهوة ممتازة."</p>
+      <div class="review-author">— محمود قابيل · تقييم جوجل</div>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"مكان رائع وموظفين محترمين جداً، خصوصاً المدير. وطبعاً القهوة تحفة!"</p>
+      <div class="review-author">— نسمة أسامة · تقييم جوجل</div>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"الخدمة ممتازة والأسعار معقولة والجودة 100٪. المكان مريح نفسياً والطلبات بتوصل بشكل رائع."</p>
+      <div class="review-author">— راغب الأريف · تقييم جوجل</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- LOCATION -->
+<section id="location">
+  <p class="section-eye">زورونا</p>
+  <h2 class="section-title">موقعنا</h2>
+  <div class="location-grid">
+    <div>
+      <div class="info-item">
+        <div class="info-icon">📍</div>
+        <div>
+          <div class="info-label">العنوان</div>
+          <div class="info-val">سبيس مول، شارع السادات<br>شبين الكوم، المنوفية</div>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon">📞</div>
+        <div>
+          <div class="info-label">تواصل معنا</div>
+          <div class="info-val">01009088025</div>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon">🪑</div>
+        <div>
+          <div class="info-label">الخدمة</div>
+          <div class="info-val">Dine-in · طلب أونلاين</div>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon">💰</div>
+        <div>
+          <div class="info-label">متوسط الفاتورة</div>
+          <div class="info-val">100 – 200 جنيه للفرد</div>
+        </div>
+      </div>
+    </div>
+    <div class="map-placeholder">
+      <div class="map-pin">📍</div>
+      <p>سبيس مول — شبين الكوم</p>
+      <a href="https://maps.google.com/?q=Galal+coffe+Shibin+el+Kom" target="_blank">افتح في خرائط جوجل ←</a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<div class="cta-band">
+  <h2>جاهزين يستقبلوك دلوقتي</h2>
+  <p>احجز طاولتك أو اطلب أونلاين — تجربة Galal Coffee في انتظارك</p>
+  <a href="tel:01009088025" class="btn-dark">📞 اتصل بنا</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">GALAL COFFEE</div>
+  <p>© 2025 Galal Coffee · شبين الكوم، المنوفية</p>
+  <p style="font-size:.75rem;color:#6B5E4E;">⭐ 4.6 / 5 على جوجل · 117 تقييم</p>
+</footer>
+
+</body>
+</html>
